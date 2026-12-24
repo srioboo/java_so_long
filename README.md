@@ -1,7 +1,7 @@
 # java_so_long
 
 Port a Java (Swing) de **so_long**, un pequeño juego 2D por casillas escrito originalmente en C con MLX42.
-Controlas a un delfín que debe comerse todos los peces del mapa y después llegar a la salida (la bandera).
+Controlas a un delfín que debe comerse todos los peces del mapa y después llegar a la salida (la puerta de madera).
 
 ## Requisitos
 
@@ -180,7 +180,7 @@ src/main/java/org/sirantar/
 └── validations/              validación de mapas (so_validate_maps.c, so_validate_blocked.c)
 src/test/java/org/sirantar/    tests JUnit
 maps/                         mapas .ber
-src/main/resources/textures/  texturas PNG de 64×64 (copiadas del proyecto C), empaquetadas en el jar
+src/main/resources/textures/  texturas PNG de 64×64, empaquetadas en el jar (la puerta es propia; el resto, del proyecto C)
 ```
 
 ## Problemas conocidos y mejoras

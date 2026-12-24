@@ -9,7 +9,8 @@ Las tareas concretas y cortas están en [TODO.md](TODO.md).
 - Swing + Java2D, sin bucle de juego: solo se repinta al pulsar una tecla.
 - Casillas fijas de 64 px; la ventana mide lo que mide el mapa.
 - El jugador salta de casilla en casilla, sin animación.
-- Cinco PNG de 64×64, cargadas por separado desde el jar.
+- Cinco PNG de 64×64, cargadas por separado desde el jar. Desde `v0.1.1` la salida es una puerta
+  de madera propia (`wooden_door_64.png`) en lugar de la imagen con derechos de autor de la `v0.1`.
 - Lo que se puede reutilizar tal cual en cualquier cambio: formato `.ber`, `MapLoader`,
   `MapValidator`/`BlockedValidator`, los mapas de `maps/` y sus tests.
 
@@ -80,14 +81,11 @@ En todos los casos el mapa `.ber` sigue siendo la fuente: cada carácter se conv
 - **Animaciones por fotogramas** (medio): agua que se mueve, pez que nada, delfín que salta.
 - **Escalado nítido y HiDPI** (bajo): interpolación de vecino más cercano al escalar y texturas a
   128 px para pantallas de alta densidad.
-- **Fondo de océano bajo la salida** (bajo): hoy la bandera se dibuja sobre un fondo vacío, como
-  hace también el C.
 - **Transiciones muro–agua** (medio): piezas de borde para que el mapa no se vea a cuadros.
 - **Formato homogéneo** (bajo): `wall_64.png` es de paleta indexada y las demás RGBA; unificar en RGBA.
-- **Derechos de las imágenes** (importante si se distribuye): `luffys_flag_64.png` es la bandera de
-  un personaje de *One Piece*, con derechos de autor. Antes de publicar el juego, sustituirla por
-  arte propio o con licencia libre, y revisar el origen del resto de imágenes (carpeta `orig/` del
-  proyecto C).
+- **Derechos de las imágenes** (importante si se distribuye): la imagen de la salida, que tenía
+  derechos de autor, ya está sustituida por una puerta propia. Falta revisar el origen y la licencia de las otras cuatro imágenes
+  (muro, océano, pez y delfín, de la carpeta `orig/` del proyecto C) o cambiarlas por arte propio.
 
 ## 6. Otros
 
@@ -104,5 +102,5 @@ En todos los casos el mapa `.ber` sigue siendo la fuente: cada carácter se conv
 2. Separar lógica y dibujado.
 3. Bucle de juego y movimiento animado.
 4. Decidir framework (libGDX o JavaFX/FXGL) y migrar el dibujado.
-5. Atlas, animaciones y arte propio en lugar de la bandera.
+5. Atlas, animaciones y arte propio para el resto de texturas.
 6. Retos nuevos, menús y, si interesa, 3D.

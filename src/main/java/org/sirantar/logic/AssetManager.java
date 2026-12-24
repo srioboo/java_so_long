@@ -11,7 +11,7 @@ import java.util.Map;
 public final class AssetManager implements AutoCloseable {
     public static final String WALL = "./textures/wall_64.png";
     public static final String OCEAN = "./textures/ocean_64.png";
-    public static final String EXIT = "./textures/luffys_flag_64.png";
+    public static final String EXIT = "./textures/wooden_door_64.png";
     public static final String FISH = "./textures/clown-fish_64.png";
     public static final String PLAYER = "./textures/dolphin_64.png";
 

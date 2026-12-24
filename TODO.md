@@ -18,6 +18,8 @@ Problemas pendientes del port de C a Java. Las mejoras de más alcance están en
   GitHub Actions (Linux y macOS).
 - [x] `Main` usa el `main` de instancia de Java 25 (JEP 512): `void main(String[] args)`, sin
   `public static` ni constructor privado. Hace falta ejecutar con Java 25 o superior.
+- [x] La salida usa una puerta de madera propia (`wooden_door_64.png`) en lugar de la imagen
+  anterior, que tenía derechos de autor.
 - [x] Quitados los `.c` de `validations/` y el código del port que no se usaba.
 
 ## Pendiente
