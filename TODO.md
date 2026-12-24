@@ -11,12 +11,13 @@ Problemas pendientes del port de C a Java.
   código `1`.
 - [x] Dos `P` en la misma fila: se mantiene el comportamiento del port (se rechaza el mapa), con el
   mapa `error-two-players-same-row.ber`.
+- [x] `error-fish-blocked-3/4.ber` renombrados a `fish-next-to-player.ber` y `fish-behind-exit.ber`:
+  son válidos en C y en Java (la salida se puede cruzar mientras queden peces).
 - [x] Tests JUnit (`make test`, `mvn test`).
 - [x] Quitados los `.c` de `validations/` y el código del port que no se usaba.
 
 ## Pendiente
 
-- [ ] Renombrar `error-fish-blocked-3.ber` y `error-fish-blocked-4.ber`: son mapas válidos en C y en Java.
 - [ ] Mostrar el contador de movimientos como el C (`mlx_put_string` arriba a la izquierda) y revisar
   si se usa `dolphin_64_flop.png` para girar el delfín.
 - [ ] CI (GitHub Actions) con `make build` y `make test`.

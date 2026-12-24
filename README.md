@@ -123,14 +123,15 @@ Los mensajes y el orden de las comprobaciones son los mismos que en la versión 
 
 ### Mapas incluidos
 
-- Jugables (del proyecto C): `map.ber`, `map0.ber`, `map1.ber`, `map2.ber`, `map-test.ber`, `map.is_correct.ber`.
+- Jugables (del proyecto C): `map.ber`, `map0.ber`, `map1.ber`, `map2.ber`, `map-test.ber`, `map.is_correct.ber`,
+  `fish-next-to-player.ber` y `fish-behind-exit.ber`. Estos dos se llamaban `error-fish-blocked-3.ber` y
+  `error-fish-blocked-4.ber` en el proyecto C, pero son válidos: en `fish-behind-exit.ber` se llega al
+  último pez cruzando la salida, que solo termina la partida cuando ya no quedan peces.
 - Jugables (nuevos): `maze.ber` (laberinto), `islands.ber` (islas de muros), `ocean-big.ber` (mapa amplio).
 - Inválidos, para probar la validación: `error-*.ber`, `map.ber.wrong` y `map.ger`.
   Nuevos: `error-fish-unreachable.ber`, `error-ocean-unreachable.ber`, `error-only-walls.ber` y
   `error-two-players-same-row.ber` (el C acepta este último porque solo cuenta una `P` por fila;
   el port lo rechaza a propósito).
-  Ojo: `error-fish-blocked-3.ber` y `error-fish-blocked-4.ber` se llaman *error* pero son válidos,
-  tanto en C como en Java, porque a todos los peces se llega pasando por la salida.
 
 Para probar todos los mapas sin abrir ventanas:
 

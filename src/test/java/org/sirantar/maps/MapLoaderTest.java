@@ -24,8 +24,8 @@ class MapLoaderTest {
     @ValueSource(strings = {
             "map.ber", "map0.ber", "map1.ber", "map2.ber", "map-test.ber", "map.is_correct.ber",
             "maze.ber", "islands.ber", "ocean-big.ber",
-            // Named "error" in the C project, but valid there too: the exit can be crossed.
-            "error-fish-blocked-3.ber", "error-fish-blocked-4.ber"
+            // The exit can be crossed while fish remain: it only ends the game once all are eaten.
+            "fish-next-to-player.ber", "fish-behind-exit.ber"
     })
     void loadsValidMaps(String file) throws IOException {
         GameMap map = loader.getMap(MAPS.resolve(file));
