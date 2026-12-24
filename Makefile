@@ -17,7 +17,8 @@ JUNIT_VERSION := 6.1.3
 JUNIT_JAR    := lib/junit-platform-console-standalone-$(JUNIT_VERSION).jar
 JUNIT_URL    := https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/$(JUNIT_VERSION)/junit-platform-console-standalone-$(JUNIT_VERSION).jar
 JUNIT_SHA256 := e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec
-# Linux trae sha256sum; macOS, shasum. Los dos entienden "hash  fichero" con -c.
+# sha256sum (GNU en Linux, BSD en macOS reciente) o shasum (macOS). Solo se usa su salida
+# "hash  fichero", porque las opciones de -c cambian entre versiones.
 SHA256       := $(shell command -v sha256sum >/dev/null 2>&1 && echo sha256sum || echo shasum -a 256)
 
 .PHONY: all build run test clean re maps help
@@ -40,7 +41,10 @@ run: $(JAR)
 $(JUNIT_JAR):
 	@mkdir -p lib
 	curl -fsSL -o $@.tmp $(JUNIT_URL)
-	echo "$(JUNIT_SHA256)  $@.tmp" | $(SHA256) -c --quiet || { rm -f $@.tmp; exit 1; }
+	@hash=$$($(SHA256) $@.tmp | awk '{print $$1}'); \
+	if [ "$$hash" != "$(JUNIT_SHA256)" ]; then \
+		echo "Error: SHA-256 de JUnit incorrecto ($$hash)"; rm -f $@.tmp; exit 1; \
+	fi
 	mv $@.tmp $@
 
 test: $(JAR) $(JUNIT_JAR)
