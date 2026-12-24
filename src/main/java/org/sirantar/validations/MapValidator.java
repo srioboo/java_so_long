@@ -32,9 +32,9 @@ public final class MapValidator {
         if (map.getPlayerX() <= 0 || map.getPlayerY() <= 0) {
             throw new IllegalArgumentException("No player found");
         }
-        if (map.getPlayerCount() != 1) throw new IllegalArgumentException("Exactly one player is required");
+        if (map.getPlayerCount() != 1) throw new IllegalArgumentException("More than one player is not allowed");
         if (map.getFishCount() == 0) throw new IllegalArgumentException("No fish found");
-        if (map.getExitCount() != 1) throw new IllegalArgumentException("Exactly one exit is required");
+        if (map.getExitCount() != 1) throw new IllegalArgumentException("No exit or more than one exit");
         if (map.getWrongTileCount() > 0) throw new IllegalArgumentException("Items not allowed found in the map");
         if (BlockedValidator.isPlayerBlocked(map, map.getPlayerY(), map.getPlayerX())) {
             throw new IllegalArgumentException("PLAYER BLOCKED!!");

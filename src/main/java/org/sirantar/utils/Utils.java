@@ -17,6 +17,7 @@ public final class Utils {
     public static void error(String message) {
         System.err.println("Error");
         System.err.println(message == null ? "Unknown error" : message);
+        System.exit(1);
     }
 
     public static boolean isCharAllowed(char value) { return "10EPC".indexOf(value) >= 0; }
