@@ -12,9 +12,7 @@ public class Player {
 
     public Player(int x, int y) { this.x = x; this.y = y; }
     public int getX() { return x; }
-    public void setX(int x) { this.x = x; }
     public int getY() { return y; }
-    public void setY(int y) { this.y = y; }
 
     public void drawPlayer(Graphics2D graphics, AssetManager assets) {
         GameObjects.drawImage(graphics, assets, AssetManager.PLAYER, x, y);
@@ -31,7 +29,6 @@ public class Player {
         y = nextY;
         if (destination == 'C') {
             Fish.deleteFishInstance(data, nextX, nextY);
-            data.setRedraw(true);
         }
         data.incrementMoves();
         if (destination == 'E' && data.getMap().getFishCount() == 0) {

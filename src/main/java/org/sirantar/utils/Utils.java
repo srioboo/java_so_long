@@ -20,10 +20,8 @@ public final class Utils {
         System.exit(1);
     }
 
-    public static boolean isCharAllowed(char value) { return "10EPC".indexOf(value) >= 0; }
-
-    public static void showMoves(int type, GameData data) {
-        if (type == 0 || type == 2) System.out.println("move: " + data.getMoves());
+    public static void showMoves(GameData data) {
+        System.out.println("move: " + data.getMoves());
     }
 
     public static void processMoves(GameData data, String key, Runnable afterMove, Runnable close) {
@@ -37,7 +35,7 @@ public final class Utils {
             default -> { return; }
         }
         if (data.getPlayer().movePlayer(data, dx, dy)) {
-            showMoves(0, data);
+            showMoves(data);
             afterMove.run();
         }
     }

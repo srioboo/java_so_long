@@ -35,18 +35,13 @@ public final class MapLoader {
                 if (tiles[y][x] == 'P') { playerX = x; playerY = y; }
             }
         }
-        MapUtils.DataCount count = MapUtils.dataCount(tiles);
-        GameMap map = new GameMap(tiles, mapPath, playerX, playerY,
-                count.exits(), count.fish(), count.ocean(), count.wrong());
+        GameMap map = new GameMap(tiles, playerX, playerY);
         if (!MapValidator.isValidMapBorders(map)) {
             throw new IllegalArgumentException("Map is not surrounded by walls");
         }
         MapValidator.isValidData(map);
         return map;
     }
-
-    /** Compatibility helper for callers that already have a filename. */
-    public GameMap getMap(String mapPath) throws IOException { return getMap(Path.of(mapPath)); }
 
     /** Splits like get_next_line: a trailing '\n' does not start a new row. */
     private static List<String> splitLines(String content) {

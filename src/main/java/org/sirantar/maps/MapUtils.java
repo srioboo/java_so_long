@@ -3,28 +3,9 @@ package org.sirantar.maps;
 import java.util.ArrayDeque;
 import java.util.Queue;
 
-/** Map counting/copy/flood-fill helpers corresponding to so_map_utils.c. */
+/** Flood-fill helper corresponding to fill() in so_map_utils.c. */
 public final class MapUtils {
     private MapUtils() { }
-
-    public record DataCount(int players, int exits, int fish, int ocean, int wrong) { }
-
-    public static char[][] duplicateMap(GameMap map) { return map.copyTiles(); }
-
-    public static DataCount dataCount(char[][] content) {
-        int players = 0, exits = 0, fish = 0, ocean = 0, wrong = 0;
-        for (char[] row : content) for (char tile : row) {
-            switch (tile) {
-                case 'P' -> players++;
-                case 'E' -> exits++;
-                case 'C' -> fish++;
-                case '0' -> ocean++;
-                case '1' -> { }
-                default -> wrong++;
-            }
-        }
-        return new DataCount(players, exits, fish, ocean, wrong);
-    }
 
     /** Floods every traversable tile from the given coordinate, marking it X. */
     public static void fill(char[][] tiles, char target, int startX, int startY) {

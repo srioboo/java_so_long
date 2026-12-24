@@ -10,7 +10,6 @@ public final class GameData {
     private final GameMap map;
     private final Player player;
     private int moves;
-    private boolean redraw;
     private boolean gameRunning = true;
     private boolean won;
 
@@ -24,8 +23,6 @@ public final class GameData {
     public Player getPlayer() { return player; }
     public int getMoves() { return moves; }
     public void incrementMoves() { moves++; }
-    public boolean isRedraw() { return redraw; }
-    public void setRedraw(boolean redraw) { this.redraw = redraw; }
     public boolean isGameRunning() { return gameRunning; }
     public void setGameRunning(boolean gameRunning) { this.gameRunning = gameRunning; }
     public boolean isWon() { return won; }

@@ -20,7 +20,7 @@ public final class SceneRenderer {
                 GameObjects.drawOcean(graphics, assets, type, x, y);
                 GameObjects.drawWall(graphics, assets, type, x, y);
                 GameObjects.drawExit(graphics, assets, type, x, y);
-                if (type == 'C') new Fish(x, y).drawFish(graphics, assets);
+                if (type == 'C') Fish.drawFish(graphics, assets, x, y);
             }
         }
         gameData.getPlayer().drawPlayer(graphics, assets);

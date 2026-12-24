@@ -6,8 +6,6 @@ import java.util.List;
 
 /** Map structure/content checks corresponding to so_validate_maps.c. */
 public final class MapValidator {
-    public static final String ALLOWED = "10EPC";
-
     private MapValidator() { }
 
     public static boolean isValidMapShape(List<String> rows) {

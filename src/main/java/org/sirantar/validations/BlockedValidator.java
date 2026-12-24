@@ -10,9 +10,9 @@ public final class BlockedValidator {
     /**
      * Floods from the player and, as in the C version, fails if any ocean, fish or exit tile
      * is left unreached: every free tile of the map must be reachable.
+     * {@code reachable} must be a copy of the map: the fill overwrites it.
      */
-    public static boolean isExitRouteBlocked(GameMap map, char[][] mapContent) {
-        char[][] reachable = copy(mapContent);
+    public static boolean isExitRouteBlocked(GameMap map, char[][] reachable) {
         MapUtils.fill(reachable, reachable[map.getPlayerY()][map.getPlayerX()], map.getPlayerX(), map.getPlayerY());
         for (char[] row : reachable) for (char tile : row) {
             if (tile == '0' || tile == 'C' || tile == 'E') return true;
@@ -21,15 +21,7 @@ public final class BlockedValidator {
     }
 
     public static boolean isPlayerBlocked(GameMap map, int y, int x) {
-        boolean blocked = map.getTile(x, y - 1) == '1' && map.getTile(x, y + 1) == '1'
+        return map.getTile(x, y - 1) == '1' && map.getTile(x, y + 1) == '1'
                 && map.getTile(x - 1, y) == '1' && map.getTile(x + 1, y) == '1';
-        map.setPlayerBlocked(blocked);
-        return blocked;
-    }
-
-    private static char[][] copy(char[][] source) {
-        char[][] result = new char[source.length][];
-        for (int i = 0; i < source.length; i++) result[i] = source[i].clone();
-        return result;
     }
 }

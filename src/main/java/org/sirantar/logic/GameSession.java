@@ -79,10 +79,4 @@ public final class GameSession {
         assets.close();
         System.out.println(won ? "YOU WIN!!!" : "You didn't complete the game, hope see you later!");
     }
-
-    public static void closeMap(GameMap map, String message) {
-        if (message != null) Utils.error(message);
-    }
-
-    public static void freeMapLines(char[][] lines) { /* Garbage-collected in Java. */ }
 }
