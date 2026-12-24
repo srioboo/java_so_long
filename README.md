@@ -9,7 +9,8 @@ Controlas a un delfín que debe comerse todos los peces del mapa y después lleg
 - `make` (opcional: también puedes usar `run.sh`).
 - Un entorno gráfico. Sin pantalla (modo *headless*) el juego solo valida el mapa y lo imprime por consola.
 
-No hace falta Maven: el `Makefile` y `run.sh` compilan directamente con el JDK.
+No hace falta tener Maven instalado: el `Makefile` y `run.sh` compilan directamente con el JDK, y el
+proyecto incluye el Maven Wrapper (`./mvnw`) para quien prefiera Maven. Funciona en Linux y macOS.
 
 ## Inicio rápido
 
@@ -50,19 +51,28 @@ make test
 
 Compila los tests de `src/test/java` y los pasa con JUnit 6. La primera vez descarga
 `junit-platform-console-standalone` de Maven Central a `lib/` (necesita `curl` y red) y comprueba su
-SHA-256. Cubren la validación de todos los mapas de `maps/` con los mismos mensajes que el C,
+SHA-256 con `sha256sum` (Linux) o `shasum -a 256` (macOS). Cubren la validación de todos los mapas de `maps/` con los mismos mensajes que el C,
 el movimiento del jugador, la carga de texturas y el dibujado de la escena.
 
-Con Maven: `mvn test`.
+Con Maven: `./mvnw test`.
 
 ### Con Maven o un IDE
 
-El `pom.xml` está configurado para generar el mismo jar ejecutable:
+El `pom.xml` está configurado para generar el mismo jar ejecutable. El Maven Wrapper descarga
+Maven 3.9.16 la primera vez (en `~/.m2/wrapper`) y comprueba su SHA-256, así que no hace falta
+instalarlo:
 
 ```bash
-mvn package
+./mvnw package          # en Windows: mvnw.cmd package
 java -jar target/j_so_long.jar maps/map.ber
 ```
+
+Si tienes Maven instalado, `mvn package` hace lo mismo.
+
+## Integración continua
+
+`.github/workflows/ci.yml` ejecuta en GitHub Actions, en Linux y macOS, `make build`, `make test` y
+`./mvnw -B verify` en cada push a `develop` o `main` y en cada pull request.
 
 En IntelliJ IDEA basta con abrir el proyecto y ejecutar `org.sirantar.Main` pasando la ruta del mapa
 como argumento del programa, con la raíz del proyecto como directorio de trabajo.
