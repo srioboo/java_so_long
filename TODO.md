@@ -8,12 +8,16 @@ Problemas pendientes del port de C a Java.
   y `SceneRenderer` dibuja océano, muros, salida, peces y jugador como en `so_scene.c`.
 - [x] Validación igualada con el C: mismo orden de comprobaciones y mismos mensajes, todo el océano
   tiene que ser alcanzable, el fichero tiene que terminar en salto de línea y los errores salen con
-  código `1`. Comprobado mapa a mapa contra la validación compilada del proyecto C.
+  código `1`.
+- [x] Dos `P` en la misma fila: se mantiene el comportamiento del port (se rechaza el mapa), con el
+  mapa `error-two-players-same-row.ber`.
+- [x] Tests JUnit (`make test`, `mvn test`).
+- [x] Quitados los `.c` de `validations/` y el código del port que no se usaba.
 
 ## Pendiente
 
-- [ ] Dos `P` en la misma fila: el C solo cuenta una `P` por fila y acepta el mapa; el port las
-  cuenta todas y lo rechaza ("More than one player is not allowed"). No se ha copiado el fallo del C.
 - [ ] Renombrar `error-fish-blocked-3.ber` y `error-fish-blocked-4.ber`: son mapas válidos en C y en Java.
-- [ ] Añadir tests (JUnit) que recorran `maps/` y comprueben qué mapas son válidos y cuáles no.
-- [ ] Quitar `so_validate_blocked.c` y `so_validate_maps.c` de `src/main/java/.../validations/`.
+- [ ] Mostrar el contador de movimientos como el C (`mlx_put_string` arriba a la izquierda) y revisar
+  si se usa `dolphin_64_flop.png` para girar el delfín.
+- [ ] CI (GitHub Actions) con `make build` y `make test`.
+- [ ] `make test` necesita `curl` y `sha256sum` (en macOS no viene `sha256sum`).

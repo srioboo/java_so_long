@@ -31,6 +31,7 @@ make run MAP=maps/maze.ber
 |---|---|
 | `make` / `make build` | Compila las fuentes y genera `target/j_so_long.jar` |
 | `make run [MAP=...]` | Compila si hay cambios y lanza el juego (por defecto `MAP=maps/map.ber`) |
+| `make test` | Compila y pasa los tests JUnit |
 | `make maps` | Lista los mapas disponibles |
 | `make clean` | Borra `target/` |
 | `make re` | Recompila desde cero |
@@ -40,6 +41,19 @@ make run MAP=maps/maze.ber
 y después lanza el juego. Usa `./run.sh --rebuild [mapa]` para forzar la recompilación.
 
 Para compilar con otra versión de Java: `make JAVA_RELEASE=26` o `JAVA_RELEASE=26 ./run.sh`.
+
+## Tests
+
+```bash
+make test
+```
+
+Compila los tests de `src/test/java` y los pasa con JUnit 6. La primera vez descarga
+`junit-platform-console-standalone` de Maven Central a `lib/` (necesita `curl` y red) y comprueba su
+SHA-256. Cubren la validación de todos los mapas de `maps/` con los mismos mensajes que el C,
+el movimiento del jugador, la carga de texturas y el dibujado de la escena.
+
+Con Maven: `mvn test`.
 
 ### Con Maven o un IDE
 
@@ -112,7 +126,9 @@ Los mensajes y el orden de las comprobaciones son los mismos que en la versión 
 - Jugables (del proyecto C): `map.ber`, `map0.ber`, `map1.ber`, `map2.ber`, `map-test.ber`, `map.is_correct.ber`.
 - Jugables (nuevos): `maze.ber` (laberinto), `islands.ber` (islas de muros), `ocean-big.ber` (mapa amplio).
 - Inválidos, para probar la validación: `error-*.ber`, `map.ber.wrong` y `map.ger`.
-  Nuevos: `error-fish-unreachable.ber` y `error-only-walls.ber`.
+  Nuevos: `error-fish-unreachable.ber`, `error-ocean-unreachable.ber`, `error-only-walls.ber` y
+  `error-two-players-same-row.ber` (el C acepta este último porque solo cuenta una `P` por fila;
+  el port lo rechaza a propósito).
   Ojo: `error-fish-blocked-3.ber` y `error-fish-blocked-4.ber` se llaman *error* pero son válidos,
   tanto en C como en Java, porque a todos los peces se llega pasando por la salida.
 
@@ -132,6 +148,7 @@ src/main/java/org/sirantar/
 ├── maps/                     carga y utilidades de mapas (so_map.c, so_map_utils.c)
 ├── utils/                    errores, teclado y utilidades (so_utils.c)
 └── validations/              validación de mapas (so_validate_maps.c, so_validate_blocked.c)
+src/test/java/org/sirantar/    tests JUnit
 maps/                         mapas .ber
 src/main/resources/textures/  texturas PNG de 64×64 (copiadas del proyecto C), empaquetadas en el jar
 ```
