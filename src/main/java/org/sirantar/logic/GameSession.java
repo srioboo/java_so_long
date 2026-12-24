@@ -13,16 +13,22 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.io.IOException;
 import java.util.Objects;
 
 /** Window lifecycle, input setup and shutdown corresponding to so_manage_game.c and so_long.c. */
 public final class GameSession {
     private final GameData data;
-    private final SceneRenderer renderer = new SceneRenderer();
+    private final AssetManager assets;
+    private final SceneRenderer renderer;
     private JFrame window;
     private JPanel canvas;
 
-    private GameSession(GameMap map) { data = new GameData(map); }
+    private GameSession(GameMap map, AssetManager assets) {
+        data = new GameData(map);
+        this.assets = assets;
+        renderer = new SceneRenderer(assets);
+    }
 
     public static void launch(GameMap map) {
         Objects.requireNonNull(map, "map");
@@ -30,7 +36,14 @@ public final class GameSession {
             Utils.printMap(map.getTiles());
             return;
         }
-        SwingUtilities.invokeLater(() -> new GameSession(map).createWindow());
+        AssetManager assets;
+        try {
+            assets = new AssetManager().getObjectsImages();
+        } catch (IOException exception) {
+            Utils.error(exception.getMessage());
+            return;
+        }
+        SwingUtilities.invokeLater(() -> new GameSession(map, assets).createWindow());
     }
 
     private void createWindow() {
@@ -63,6 +76,7 @@ public final class GameSession {
     public void closeGame(boolean won) {
         data.setGameRunning(false);
         if (window != null) window.dispose();
+        assets.close();
         System.out.println(won ? "YOU WIN!!!" : "You didn't complete the game, hope see you later!");
     }
 

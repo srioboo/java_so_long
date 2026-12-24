@@ -1,8 +1,8 @@
 package org.sirantar.graphics;
 
+import org.sirantar.logic.AssetManager;
 import org.sirantar.logic.GameData;
 
-import java.awt.Color;
 import java.awt.Graphics2D;
 
 /** Player state, drawing and movement corresponding to so_player.c. */
@@ -16,14 +16,8 @@ public class Player {
     public int getY() { return y; }
     public void setY(int y) { this.y = y; }
 
-    public void drawPlayer(Graphics2D graphics) {
-        int size = GameObjects.TILE_SIZE;
-        graphics.setColor(new Color(235, 244, 250));
-        graphics.fillOval(x * size + size / 5, y * size + size / 5,
-                size * 3 / 5, size * 3 / 5);
-        graphics.setColor(new Color(35, 75, 120));
-        graphics.fillOval(x * size + size / 2, y * size + size / 3,
-                Math.max(3, size / 12), Math.max(3, size / 12));
+    public void drawPlayer(Graphics2D graphics, AssetManager assets) {
+        GameObjects.drawImage(graphics, assets, AssetManager.PLAYER, x, y);
     }
 
     public boolean movePlayer(GameData data, int stepsX, int stepsY) {

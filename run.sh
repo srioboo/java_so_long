@@ -22,10 +22,11 @@ for tool in java javac jar; do
 done
 
 # Recompila si no hay jar o si algún fuente es más nuevo que él.
-if $rebuild || [[ ! -f "$JAR" ]] || [[ -n "$(find src/main/java -name '*.java' -newer "$JAR" -print -quit)" ]]; then
+if $rebuild || [[ ! -f "$JAR" ]] || [[ -n "$(find src/main/java src/main/resources -type f -newer "$JAR" -print -quit)" ]]; then
     echo "Compilando..."
     rm -rf "$CLASSES"
     mkdir -p "$CLASSES"
+    cp -r src/main/resources/. "$CLASSES"/
     find src/main/java -name '*.java' -print0 | xargs -0 javac --release "$JAVA_RELEASE" -encoding UTF-8 -d "$CLASSES"
     jar --create --file "$JAR" --main-class org.sirantar.Main -C "$CLASSES" .
 fi
