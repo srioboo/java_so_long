@@ -10,7 +10,15 @@ MAP          ?= maps/map.ber
 SOURCES      := $(shell find $(SRC_DIR) -name '*.java')
 RESOURCES    := $(shell find $(RES_DIR) -type f)
 
-.PHONY: all build run clean re maps help
+TEST_DIR     := src/test/java
+TEST_CLASSES := $(BUILD_DIR)/test-classes
+TEST_SOURCES := $(shell find $(TEST_DIR) -name '*.java')
+JUNIT_VERSION := 6.1.3
+JUNIT_JAR    := lib/junit-platform-console-standalone-$(JUNIT_VERSION).jar
+JUNIT_URL    := https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/$(JUNIT_VERSION)/junit-platform-console-standalone-$(JUNIT_VERSION).jar
+JUNIT_SHA256 := e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec
+
+.PHONY: all build run test clean re maps help
 
 all: build
 
@@ -26,6 +34,20 @@ $(JAR): $(SOURCES) $(RESOURCES)
 run: $(JAR)
 	java -jar $(JAR) $(MAP)
 
+# Descarga JUnit una sola vez en lib/ y comprueba su SHA-256.
+$(JUNIT_JAR):
+	@mkdir -p lib
+	curl -fsSL -o $@.tmp $(JUNIT_URL)
+	echo "$(JUNIT_SHA256)  $@.tmp" | sha256sum -c --quiet
+	mv $@.tmp $@
+
+test: $(JAR) $(JUNIT_JAR)
+	@rm -rf $(TEST_CLASSES)
+	@mkdir -p $(TEST_CLASSES)
+	javac --release $(JAVA_RELEASE) -encoding UTF-8 -cp $(CLASSES_DIR):$(JUNIT_JAR) -d $(TEST_CLASSES) $(TEST_SOURCES)
+	java -Djava.awt.headless=true -jar $(JUNIT_JAR) execute --disable-banner \
+		--class-path $(TEST_CLASSES):$(CLASSES_DIR) --scan-class-path
+
 maps:
 	@ls maps/*.ber
 
@@ -37,5 +59,6 @@ re: clean build
 help:
 	@echo "make build              Compila y genera $(JAR)"
 	@echo "make run [MAP=...]      Lanza el juego (por defecto MAP=$(MAP))"
+	@echo "make test               Compila y pasa los tests JUnit (descarga JUnit la primera vez)"
 	@echo "make maps               Lista los mapas disponibles"
 	@echo "make clean | make re    Borra target/ | recompila desde cero"
