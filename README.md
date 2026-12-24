@@ -59,8 +59,7 @@ como argumento del programa, con la raíz del proyecto como directorio de trabaj
 java -jar target/j_so_long.jar ruta/al/mapa.ber
 ```
 
-> Lánzalo desde la raíz del proyecto: `AssetManager` busca las texturas en `./textures/`,
-> relativo al directorio actual.
+Las texturas van dentro del jar, así que se puede lanzar desde cualquier directorio.
 
 ## Controles
 
@@ -97,12 +96,16 @@ Ejemplo (`maps/map2.ber`):
 Un mapa es válido si:
 
 - tiene extensión `.ber`, al menos 3 filas y 3 columnas, y es rectangular;
+- todas las filas, también la última, terminan en salto de línea (y no hay líneas vacías al final);
 - está rodeado de muros;
 - tiene exactamente un jugador, exactamente una salida y al menos un pez;
 - no contiene otros caracteres;
-- todos los peces y la salida son alcanzables desde el jugador.
+- el jugador no está rodeado de muros;
+- todas las casillas libres (océano, peces y salida) son alcanzables desde el jugador.
+  Para comprobarlo se puede pasar por la salida.
 
-Si el mapa no es válido, el programa imprime `Error` y el motivo.
+Si el mapa no es válido, el programa imprime `Error` y el motivo, y termina con código de salida `1`.
+Los mensajes y el orden de las comprobaciones son los mismos que en la versión en C.
 
 ### Mapas incluidos
 
@@ -110,6 +113,8 @@ Si el mapa no es válido, el programa imprime `Error` y el motivo.
 - Jugables (nuevos): `maze.ber` (laberinto), `islands.ber` (islas de muros), `ocean-big.ber` (mapa amplio).
 - Inválidos, para probar la validación: `error-*.ber`, `map.ber.wrong` y `map.ger`.
   Nuevos: `error-fish-unreachable.ber` y `error-only-walls.ber`.
+  Ojo: `error-fish-blocked-3.ber` y `error-fish-blocked-4.ber` se llaman *error* pero son válidos,
+  tanto en C como en Java, porque a todos los peces se llega pasando por la salida.
 
 Para probar todos los mapas sin abrir ventanas:
 
@@ -128,13 +133,9 @@ src/main/java/org/sirantar/
 ├── utils/                    errores, teclado y utilidades (so_utils.c)
 └── validations/              validación de mapas (so_validate_maps.c, so_validate_blocked.c)
 maps/                         mapas .ber
-textures/                     texturas PNG de 64×64 (copiadas del proyecto C)
+src/main/resources/textures/  texturas PNG de 64×64 (copiadas del proyecto C), empaquetadas en el jar
 ```
 
 ## Problemas conocidos
 
-- `error-fish-blocked-3.ber` y `error-fish-blocked-4.ber`, que el juego en C rechaza, son aceptados por
-  el port en Java (la validación de caminos todavía no es idéntica).
-- Las texturas de `textures/` todavía no se usan: `AssetManager` existe pero el renderizado actual
-  dibuja casillas de colores con Java2D.
-- Ante un error de mapa el programa termina con código de salida `0`, no distinto de cero como en C.
+Consulta [TODO.md](TODO.md).
