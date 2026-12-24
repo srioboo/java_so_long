@@ -1,6 +1,6 @@
 # TODO
 
-Problemas pendientes del port de C a Java.
+Problemas pendientes del port de C a Java. Las mejoras de más alcance están en [MEJORAS.md](MEJORAS.md).
 
 ## Hecho
 

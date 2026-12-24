@@ -183,6 +183,7 @@ maps/                         mapas .ber
 src/main/resources/textures/  texturas PNG de 64×64 (copiadas del proyecto C), empaquetadas en el jar
 ```
 
-## Problemas conocidos
+## Problemas conocidos y mejoras
 
-Consulta [TODO.md](TODO.md).
+- Tareas pendientes: [TODO.md](TODO.md).
+- Ideas para hacer crecer el juego (framework, 3D, movimiento, pantalla, texturas): [MEJORAS.md](MEJORAS.md).
