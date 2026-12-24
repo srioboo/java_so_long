@@ -74,6 +74,25 @@ Si tienes Maven instalado, `mvn package` hace lo mismo.
 `.github/workflows/ci.yml` ejecuta en GitHub Actions, en Linux y macOS, `make build`, `make test` y
 `./mvnw -B verify` en cada push a `develop` o `main` y en cada pull request.
 
+## Publicar una versión
+
+`.github/workflows/release.yml` crea una Release de GitHub con el juego listo para descargar:
+
+- `java_so_long-vX.Y.zip`: el jar, los mapas y este README; se juega con
+  `java -jar j_so_long.jar maps/map.ber` dentro de la carpeta descomprimida;
+- `j_so_long-vX.Y.jar`: solo el jar;
+- `SHA256SUMS`: los checksums de los dos ficheros.
+
+Se lanza solo al subir un tag `v*` que contenga el workflow:
+
+```bash
+git tag -a v0.2 -m "Versión 0.2"
+git push origin v0.2
+```
+
+Para un tag anterior al workflow, como `v0.1`: *Actions → Release → Run workflow* e indicar el tag.
+Antes de cada versión conviene actualizar `<version>` en `pom.xml`.
+
 En IntelliJ IDEA basta con abrir el proyecto y ejecutar `org.sirantar.Main` pasando la ruta del mapa
 como argumento del programa, con la raíz del proyecto como directorio de trabajo.
 
